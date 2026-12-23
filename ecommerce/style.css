@@ -1,0 +1,93 @@
+/* ===== 0. GENERAL (colors, fonts, buttons) ===== */
+:root{
+  /* g = light green, t = turquoise, c = cyan */
+  --g:#b9f2a6;--t:#1fc8b7;--c:#22d3ee;--ink:#083f43;--bg:#f2fdf9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,sans-serif}
+h1,h2,h3,.logo{font-family:Fredoka,sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:99px;padding:9px 18px;font-weight:700;color:var(--ink);background:var(--c)}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ===== 1. HEADER ===== */
+header{position:sticky;top:0;z-index:2;background:#fffffff0;border-bottom:4px solid var(--t); text-decoration: none;}
+header .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:12px; text-decoration: none;}
+.logo{font-size:1.5rem; text-decoration: none;}
+
+/* ===== 2. HERO BANNER ===== */
+.hero{background:linear-gradient(120deg,var(--g),var(--t) 55%,var(--c));padding:56px 0}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);max-width:14ch}
+.hero p{font-size:1.15rem;max-width:45ch}
+.hero a{display:inline-block;background:var(--ink);color:#fff;padding:11px 24px;border-radius:99px;text-decoration:none;font-weight:700}
+
+/* ===== 3. FILTERS AND SEARCH ===== */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px}
+.tools button{background:var(--g)}
+.tools button[aria-pressed=true]{background:var(--t)}
+#q{flex:1;min-width:180px;border:2px solid var(--t);border-radius:99px;padding:8px 16px}
+/* ===== 4. PRODUCT BOXES ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:48px}
+.card{background:#fff;border:2px solid var(--g);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--t);box-shadow:0 10px 24px #1fc8b740}
+.card img{width:100%;height:auto;display:block}
+.card div{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card small{font-size:.75rem;color:#47777a;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-weight:700;font-size:1.15rem}
+
+/* ===== 5. CART POP-UP ===== */
+dialog{border:3px solid var(--t);border-radius:20px;width:min(440px,92vw);color:var(--ink);padding:20px}
+dialog::backdrop{background:#083f4380}
+.line{display:flex;gap:8px;align-items:center;margin:10px 0}
+.line span{flex:1}
+.line button{padding:2px 12px;background:var(--g)}
+
+/* ===== 6. FOOTER ===== */
+footer{background:var(--ink);color:#d5f7fb;padding:24px 0;text-align:center}
+
+
+/* ===== 8. PHONES AND TABLETS ===== */
+button,.hero a,#q{min-height:44px;touch-action:manipulation}
+.hero a{line-height:22px}
+.logo{white-space:nowrap}
+dialog{max-height:85vh;overflow-y:auto}
+.line button{min-width:44px}
+
+/* Tablets and smaller */
+@media (max-width:800px){
+  .hero{padding:36px 0}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+}
+
+/* Phones */
+@media (max-width:600px){
+  .wrap{padding:0 12px}
+  footer{padding-inline:12px}
+  .logo{font-size:1.2rem}
+  .hero{padding:24px 0}
+  .hero p{font-size:1rem}
+  .tools{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 14px}
+  .tools button{padding:8px 4px}
+  #q{grid-column:1/-1;width:100%;min-width:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{border-radius:14px}
+  .card div{padding:10px}
+  .card h3{font-size:1rem}
+  .card small{font-size:.68rem}
+  .row{flex-direction:column;align-items:stretch;gap:6px}
+  .row button{font-size:.9rem;padding:8px 6px}
+}
+
+/* Very small phones */
+@media (max-width:359px){
+  .grid{grid-template-columns:1fr}
+  .logo{font-size:1.05rem}
+  header button{padding:8px 12px}
+}
+
+/* Touch screens: no lift effect when tapping */
+@media (hover:none){
+  .card:hover{transform:none;box-shadow:none;border-color:var(--g)}
+}
